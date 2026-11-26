@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <base target="_top">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" type="image/png" href="https://iili.io/CiMuwqN.png">
+  <link rel="apple-touch-icon" href="https://iili.io/CiMuwqN.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root{--bg:#090d1b;--panel:rgba(21,29,53,.72);--line:rgba(255,255,255,.1);--muted:#9ba8c7;--text:#f4f6ff;--purple:#9b8cff;--cyan:#62d9ef}
+    *{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 15% 0%,#25245a 0,transparent 38%),radial-gradient(ellipse at 90% 15%,#103e59 0,transparent 32%),var(--bg);color:var(--text);font-family:'DM Sans',sans-serif;min-height:100vh}
+    body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.13;background-image:linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);background-size:42px 42px;mask-image:linear-gradient(to bottom,black,transparent 80%)}
+    button,input,select,textarea{font:inherit}button{cursor:pointer}.app{display:grid;grid-template-columns:252px 1fr;min-height:100vh;position:relative}
+    aside{padding:26px 18px;border-right:1px solid var(--line);background:rgba(8,13,29,.58);backdrop-filter:blur(24px);position:sticky;top:0;height:100vh;overflow:auto}
+    .brand{display:flex;gap:12px;align-items:center;padding:4px 8px 30px}.brandmark{width:48px;height:48px;flex:0 0 48px;border-radius:50%;object-fit:cover;border:2px solid rgba(255,255,255,.72);background:#fff;box-shadow:0 8px 30px #7667e955}.brand strong{font:800 17px 'Plus Jakarta Sans'}.brand small{display:block;color:var(--muted);font-size:11px;margin-top:3px}
+    .navlabel{font-size:10px;letter-spacing:1.8px;color:#7784a7;font-weight:800;padding:12px 12px 9px}.nav{display:flex;align-items:center;gap:12px;padding:12px;border-radius:13px;color:#aab5d0;margin:3px 0;transition:.25s;border:1px solid transparent}.nav:hover,.nav.active{background:linear-gradient(110deg,rgba(147,126,255,.2),rgba(75,211,228,.07));border-color:#a18bff33;color:white;transform:translateX(3px)}.nav .ico{width:22px;text-align:center;font-size:17px}.side-note{margin:32px 5px 0;padding:16px;border:1px solid var(--line);background:linear-gradient(145deg,#a18bff19,#54d6e80b);border-radius:17px;color:var(--muted);font-size:12px;line-height:1.6}
+    main{padding:30px clamp(18px,4vw,54px) 60px;max-width:1500px;width:100%;margin:auto}.topbar{display:flex;justify-content:space-between;align-items:center;margin-bottom:30px;gap:15px}.crumb{color:var(--muted);font-size:13px}.profile{display:flex;gap:10px;align-items:center;background:var(--panel);border:1px solid var(--line);border-radius:30px;padding:7px 13px 7px 7px;font-size:12px}.avatar{width:31px;height:31px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,#9d8aff,#53d9e6);color:#101529;font-weight:900}
+    .hero{padding:34px 36px;border:1px solid #ffffff19;border-radius:26px;background:linear-gradient(115deg,rgba(118,99,220,.28),rgba(28,170,190,.12)),rgba(21,29,53,.6);backdrop-filter:blur(22px);position:relative;overflow:hidden;box-shadow:0 20px 70px #0003;animation:rise .7s both}.hero:after{content:"✦";position:absolute;font-size:190px;right:7%;top:-55px;color:#ffffff0c;transform:rotate(15deg)}.eyebrow{color:#b9b0ff;font-size:11px;font-weight:800;letter-spacing:2px;text-transform:uppercase}.hero h1{font:800 clamp(27px,4vw,42px) 'Plus Jakarta Sans';margin:13px 0 10px;letter-spacing:-1.6px;max-width:650px}.hero p{color:#c0c9df;max-width:610px;line-height:1.7;margin:0;font-size:14px}.hero-actions{display:flex;gap:10px;margin-top:23px;flex-wrap:wrap}.btn{border:0;border-radius:12px;padding:12px 17px;font-weight:800;font-size:12px;transition:.25s}.btn.primary{background:linear-gradient(110deg,#a38cff,#5bd8e8);color:#10162a;box-shadow:0 8px 24px #8b7cff44}.btn.ghost{color:#e7eaff;background:#ffffff10;border:1px solid #ffffff22}.btn:hover{transform:translateY(-3px);filter:brightness(1.1)}
+    .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:13px;margin:19px 0 34px}.stat{padding:17px 18px;border:1px solid var(--line);border-radius:17px;background:var(--panel);backdrop-filter:blur(16px);animation:rise .7s both}.stat:nth-child(2){animation-delay:.08s}.stat:nth-child(3){animation-delay:.16s}.stat:nth-child(4){animation-delay:.24s}.stat span{font-size:11px;color:var(--muted)}.stat strong{display:block;font:800 25px 'Plus Jakarta Sans';margin-top:7px}.stat em{font-style:normal;color:#72dbe6;font-size:11px;margin-left:5px}
+    .section-head{display:flex;justify-content:space-between;align-items:end;gap:15px;margin:0 0 17px}.section-head h2{font:800 20px 'Plus Jakarta Sans';margin:0 0 5px}.section-head p{font-size:12px;color:var(--muted);margin:0}.searchbar{display:flex;gap:9px;margin-bottom:18px;flex-wrap:wrap}.searchbox{flex:1;min-width:210px;position:relative}.searchbox input{width:100%;padding:13px 15px 13px 42px;border:1px solid var(--line);border-radius:13px;background:#111a31c9;color:white;outline:none}.searchbox input:focus,select:focus,textarea:focus{border-color:#9b8cff;box-shadow:0 0 0 3px #9b8cff20}.searchbox:before{content:"⌕";position:absolute;left:15px;top:7px;font-size:24px;color:#94a1c2}.select{padding:12px 14px;border:1px solid var(--line);border-radius:13px;background:#111a31;color:#e8ebff;outline:none}
+    .subject-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px}.subject{border:1px solid var(--line);background:linear-gradient(145deg,rgba(30,41,72,.82),rgba(13,21,42,.76));border-radius:18px;padding:18px;min-height:145px;transition:.28s;cursor:pointer;position:relative;overflow:hidden}.subject:after{content:"";position:absolute;width:110px;height:110px;border-radius:50%;right:-45px;bottom:-60px;background:var(--glow,#9b8cff);filter:blur(45px);opacity:.18}.subject:hover{transform:translateY(-5px);border-color:#a18bff70;box-shadow:0 15px 35px #0003}.subtop{display:flex;justify-content:space-between;align-items:center}.subicon{width:40px;height:40px;border-radius:13px;background:#ffffff10;display:grid;place-items:center;font-size:20px}.count{font-size:10px;color:#aeb9d2;background:#ffffff0b;padding:6px 9px;border-radius:20px}.subject h3{font:700 14px 'Plus Jakarta Sans';margin:16px 0 5px}.subject p{font-size:11px;color:var(--muted);margin:0;line-height:1.5}
+    .materials{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.material{padding:17px;border:1px solid var(--line);background:var(--panel);border-radius:16px;transition:.25s;animation:rise .4s both}.material:hover{border-color:#67d6e866;transform:translateY(-3px)}.tag{display:inline-flex;padding:5px 8px;border-radius:7px;background:#a18bff20;color:#c5b9ff;font-size:10px;font-weight:800}.material h3{font:700 14px 'Plus Jakarta Sans';margin:11px 0 6px}.material p{font-size:12px;color:var(--muted);line-height:1.55;margin:0 0 13px}.read{border:0;background:none;color:#78dce8;font-weight:800;font-size:11px;padding:0}.empty{padding:35px;text-align:center;border:1px dashed #ffffff2c;border-radius:16px;color:var(--muted);grid-column:1/-1}
+    .reader{display:none;border:1px solid var(--line);border-radius:20px;background:rgba(16,24,46,.9);padding:clamp(20px,4vw,38px);margin-top:18px;animation:rise .35s both}.reader h2{font:800 25px 'Plus Jakarta Sans';margin:13px 0}.reader .body{color:#d0d8eb;line-height:1.9;font-size:14px;white-space:pre-wrap}.reader .close{float:right;background:#ffffff12;color:white;border:1px solid var(--line);padding:8px 11px;border-radius:9px}
+    .admin{display:none;border:1px solid var(--line);background:var(--panel);border-radius:18px;padding:22px;margin-top:20px}.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.field{display:flex;flex-direction:column;gap:7px}.field.full{grid-column:1/-1}.field label{font-size:11px;color:#b6c1dc}.field input,.field select,.field textarea{width:100%;padding:12px;border:1px solid var(--line);border-radius:10px;background:#0d162d;color:white;outline:none}.field textarea{min-height:120px;resize:vertical}
+    footer{border-top:1px solid var(--line);margin-top:50px;padding-top:20px;color:#7785a6;font-size:11px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+    @keyframes rise{from{opacity:0;transform:translateY(15px)}to{opacity:1;transform:translateY(0)}}@media(max-width:1000px){.subject-grid{grid-template-columns:repeat(2,1fr)}}@media(max-width:760px){.app{display:block}aside{height:auto;position:relative;padding:13px 15px;border-right:0;border-bottom:1px solid var(--line)}.brand{padding:0 5px 10px}.navlabel,.side-note{display:none}.navwrap{display:flex;overflow:auto;gap:5px}.nav{white-space:nowrap;padding:9px 11px;font-size:12px}.nav .ico{width:auto}main{padding:22px 16px 45px}.hero{padding:25px 22px}.stats{grid-template-columns:repeat(2,1fr);gap:9px}.stat{padding:14px}.stat strong{font-size:22px}.subject-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.subject{padding:14px;min-height:140px}.materials{grid-template-columns:1fr}.topbar{margin-bottom:20px}}@media(max-width:390px){.subject-grid{grid-template-columns:1fr}.formgrid{grid-template-columns:1fr}.field.full{grid-column:auto}}
+  </style>
+</head>
+<body>
+<div class="app">
+  <aside>
+    <div class="brand"><img class="brandmark" src="https://iili.io/CiMuwqN.png" alt="Logo sekolah" referrerpolicy="no-referrer"><div><strong>PERPUSTAKAAN DIGITAL X TKJ 1</strong><small>Ruang Belajar Digital</small></div></div>
+    <div class="navlabel">MENU UTAMA</div>
+    <div class="navwrap">
+      <div class="nav active" onclick="goHome()"><span class="ico">⌂</span> Dashboard</div>
+      <div class="nav" onclick="showSubjects()"><span class="ico">▦</span> Mata Pelajaran</div>
+      <div class="nav" onclick="showMaterials()"><span class="ico">▤</span> Semua Materi</div>
+      <div class="nav" onclick="toggleAdmin()"><span class="ico">＋</span> Tambah Materi</div>
+    </div>
+    <div class="side-note"><b style="color:#d9d4ff">✦ Ruang belajar tanpa batas</b><br>Temukan materi, pelajari konsep, dan kembangkan kemampuanmu setiap hari.</div>
+  </aside>
+  <main>
+    <div class="topbar"><div class="crumb">Beranda <span style="color:#596783">/</span> <b style="color:#e6eaff">Kelas X · Fase E</b></div><div class="profile"><div class="avatar">X</div><span>Student Workspace</span></div></div>
+    <section class="hero">
+      <div class="eyebrow">✦ YOUR KNOWLEDGE HUB · KELAS X</div>
+      <h1>Belajar lebih luas.<br><span style="background:linear-gradient(90deg,#b5a5ff,#6de2ed);-webkit-background-clip:text;color:transparent">Jelajahi tanpa batas.</span></h1>
+      <p>Perpustakaan digital untuk menemani perjalanan belajarmu. Semua mata pelajaran, materi dua semester, dan referensi belajar dalam satu ruang.</p>
+      <div class="hero-actions"><button class="btn primary" onclick="showMaterials()">Jelajahi Materi&nbsp; ↗</button><button class="btn ghost" onclick="showSubjects()">Lihat Mata Pelajaran</button></div>
+    </section>
+    <section class="stats">
+      <div class="stat"><span>Mata pelajaran</span><strong id="statSubjects">12</strong><em>● tersedia</em></div>
+      <div class="stat"><span>Total materi awal</span><strong id="statMaterials">—</strong><em>● perpustakaan</em></div>
+      <div class="stat"><span>Semester</span><strong>2</strong><em>● semester</em></div>
+      <div class="stat"><span>Jenjang</span><strong>X</strong><em>● Fase E</em></div>
+    </section>
+    <section id="subjectsSection">
+      <div class="section-head"><div><h2>Jelajahi Mata Pelajaran</h2><p>Pilih bidang yang ingin kamu pelajari hari ini.</p></div><span class="eyebrow">12 SUBJECTS</span></div>
+      <div class="subject-grid" id="subjectGrid"></div>
+    </section>
+    <section id="materialsSection" style="margin-top:36px">
+      <div class="section-head"><div><h2 id="materialsTitle">Materi Terbaru</h2><p id="materialsSubtitle">Pilih materi untuk mulai membaca.</p></div></div>
+      <div class="searchbar"><div class="searchbox"><input id="search" placeholder="Cari judul atau kata kunci materi..." oninput="renderMaterials()"></div><select class="select" id="semester" onchange="renderMaterials()"><option value="all">Semua semester</option><option value="1">Semester 1</option><option value="2">Semester 2</option></select><select class="select" id="subjectFilter" onchange="renderMaterials()"><option value="all">Semua mapel</option></select></div>
+      <div class="materials" id="materialGrid"></div>
+      <div class="reader" id="reader"><button class="close" onclick="closeReader()">✕ Tutup</button><div id="readerTag" class="tag"></div><h2 id="readerTitle"></h2><p id="readerSummary" style="color:var(--muted);font-size:13px"></p><div class="body" id="readerBody"></div><div id="readerExtra"></div><div id="readerLink" style="margin-top:18px"></div></div>
+    </section>
+    <section class="admin" id="adminPanel">
+      <div class="section-head"><div><h2>Tambah materi baru</h2><p>Materi tambahan disimpan ke Google Sheets yang terhubung dengan project ini.</p></div></div>
+      <form id="materialForm" onsubmit="submitMaterial(event)">
+        <div class="formgrid">
+          <div class="field"><label>Mata pelajaran</label><select id="fSubject" required></select></div>
+          <div class="field"><label>Semester</label><select id="fSemester"><option value="1">Semester 1</option><option value="2">Semester 2</option></select></div>
+          <div class="field"><label>Judul materi</label><input id="fTitle" required placeholder="Contoh: Konfigurasi IP Address"></div>
+          <div class="field"><label>Tipe materi</label><select id="fType"><option>Materi</option><option>Konsep</option><option>Praktik</option><option>Latihan</option><option>Projek</option><option>Video</option></select></div>
+          <div class="field full"><label>Ringkasan</label><input id="fSummary" placeholder="Deskripsi singkat materi"></div>
+          <div class="field full"><label>Isi materi</label><textarea id="fContent" required placeholder="Tuliskan materi pembelajaran di sini..."></textarea></div>
+          <div class="field full"><label>Contoh penerapan / contoh soal (opsional)</label><textarea id="fExample" placeholder="Tuliskan contoh dan cara mengerjakannya..."></textarea></div>\n          <div class="field full"><label>Latihan soal (opsional)</label><textarea id="fExercise" placeholder="Tuliskan soal latihan..."></textarea></div>\n          <div class="field full"><label>Pembahasan / kunci jawaban (opsional)</label><textarea id="fAnswer" placeholder="Tuliskan pembahasan langkah demi langkah..."></textarea></div>\n          <div class="field full"><label>Link referensi (opsional)</label><input id="fUrl" type="url" placeholder="https://..."></div>
+        </div>
+        <div style="margin-top:15px"><button class="btn primary" id="saveBtn">Simpan materi ↗</button><span id="saveStatus" style="font-size:12px;color:#9eabc9;margin-left:10px"></span></div>
+      </form>
+    </section>
+    <footer><span>© 2026 PERPUSTAKAAN DIGITAL X TKJ 1 · Ruang Belajar Digital</span><span>Dibuat untuk mendukung pembelajaran Kelas X / Fase E</span></footer>
+  </main>
+</div>
+<script>
+let DATA={subjects:[],materials:[]}, activeSubject='all';
+function init(){
+  google.script.run.withSuccessHandler(d=>{DATA=d;document.getElementById('statSubjects').textContent=d.subjects.length;document.getElementById('statMaterials').textContent=d.materials.length;fillSelects();renderSubjects();renderMaterials();}).withFailureHandler(e=>{document.getElementById('materialGrid').innerHTML='<div class="empty">Gagal memuat data: '+esc(e.message)+'</div>';}).getLibraryData();
+}
+function fillSelects(){
+  const opts=DATA.subjects.map(s=>`<option value="${s.id}">${esc(s.name)}</option>`).join('');
+  document.getElementById('fSubject').innerHTML=opts;
+  document.getElementById('subjectFilter').innerHTML='<option value="all">Semua mapel</option>'+DATA.subjects.map(s=>`<option value="${s.id}">${esc(s.short)}</option>`).join('');
+}
+function renderSubjects(){
+  document.getElementById('subjectGrid').innerHTML=DATA.subjects.map(s=>{
+    const n=DATA.materials.filter(m=>m.mapel===s.id).length;
+    return `<article class="subject" style="--glow:${color(s.color)}" onclick="selectSubject('${s.id}')"><div class="subtop"><div class="subicon">${s.icon}</div><span class="count">${n} materi</span></div><h3>${esc(s.name)}</h3><p>${esc(s.desc)}</p></article>`;
+  }).join('');
+}
+function color(c){return ({cyan:'#55d9eb',violet:'#9c83ff',blue:'#5d9eff',rose:'#ff8ea8',amber:'#ffc66d',green:'#70dda0',red:'#ff7777',orange:'#ffad70',lime:'#b7df70',pink:'#f38ed0',indigo:'#8294ff',teal:'#65dccc'})[c]||'#9b8cff'}
+function selectSubject(id){activeSubject=id;document.getElementById('subjectFilter').value=id;const s=DATA.subjects.find(x=>x.id===id);document.getElementById('materialsTitle').textContent='Materi · '+s.name;document.getElementById('materialsSubtitle').textContent='Materi yang tersedia untuk mata pelajaran ini.';renderMaterials();document.getElementById('materialsSection').scrollIntoView({behavior:'smooth'});}
+function renderMaterials(){
+  const q=document.getElementById('search').value.toLowerCase(), sem=document.getElementById('semester').value, sub=document.getElementById('subjectFilter').value;
+  const list=DATA.materials.filter(m=>(sem==='all'||String(m.semester)===sem)&&(sub==='all'||m.mapel===sub)&&(!q||(m.judul+' '+m.ringkasan+' '+m.isi).toLowerCase().includes(q)));
+  document.getElementById('materialGrid').innerHTML=list.length?list.map((m,i)=>{
+    const s=DATA.subjects.find(x=>x.id===m.mapel);
+    return `<article class="material" style="animation-delay:${Math.min(i,8)*.035}s"><span class="tag">${esc(s?s.short:m.mapel)} · Semester ${m.semester} · ${esc(m.tipe)}</span><h3>${esc(m.judul)}</h3><p>${esc(m.ringkasan)}</p><button class="read" onclick="openReader('${m.id}')">Baca materi →</button></article>`;
+  }).join(''):'<div class="empty">Tidak ada materi yang cocok. Coba kata kunci atau filter lain.</div>';
+}
+function openReader(id){
+  const m=DATA.materials.find(x=>x.id===id);if(!m)return;
+  const s=DATA.subjects.find(x=>x.id===m.mapel);
+  document.getElementById('readerTag').textContent=(s?s.name:m.mapel)+' · Semester '+m.semester+' · '+m.tipe;
+  document.getElementById('readerTitle').textContent=m.judul;document.getElementById('readerSummary').textContent=m.ringkasan;document.getElementById('readerBody').textContent=m.isi;
+  document.getElementById('readerLink').innerHTML=m.url?`<a href="${safeUrl(m.url)}" target="_blank" rel="noopener" style="color:#75dce9">Buka referensi tambahan ↗</a>`:'';
+  const r=document.getElementById('reader');r.style.display='block';r.scrollIntoView({behavior:'smooth',block:'start'});
+}
+function safeUrl(u){return /^https:\/\/|^http:\/\//i.test(u)?u:'#'}
+function closeReader(){document.getElementById('reader').style.display='none'}
+function showSubjects(){document.getElementById('subjectsSection').scrollIntoView({behavior:'smooth'});}
+function showMaterials(){document.getElementById('materialsSection').scrollIntoView({behavior:'smooth'});}
+function goHome(){window.scrollTo({top:0,behavior:'smooth'});}
+function toggleAdmin(){const a=document.getElementById('adminPanel');a.style.display=a.style.display==='block'?'none':'block';if(a.style.display==='block')a.scrollIntoView({behavior:'smooth'});}
+function submitMaterial(e){
+  e.preventDefault();const btn=document.getElementById('saveBtn'),status=document.getElementById('saveStatus');btn.disabled=true;btn.textContent='Menyimpan...';status.textContent='';
+  const data={mapel:document.getElementById('fSubject').value,semester:document.getElementById('fSemester').value,judul:document.getElementById('fTitle').value,tipe:document.getElementById('fType').value,ringkasan:document.getElementById('fSummary').value,isi:document.getElementById('fContent').value,url:document.getElementById('fUrl').value,contoh:document.getElementById('fExample').value,latihan:document.getElementById('fExercise').value,pembahasan:document.getElementById('fAnswer').value};
+  google.script.run.withSuccessHandler(()=>{status.textContent='✓ Materi berhasil disimpan';document.getElementById('materialForm').reset();btn.disabled=false;btn.textContent='Simpan materi ↗';init();}).withFailureHandler(err=>{status.textContent='Gagal: '+err.message;btn.disabled=false;btn.textContent='Simpan materi ↗';}).saveMaterial(data);
+}
+function esc(v){return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+init();
+</script>
+</body>
+</html>
